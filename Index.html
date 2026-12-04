@@ -147,7 +147,7 @@ $('penutup').textContent = DATA.penutup + " — " + DATA.namaKamu;
 
 /* Musik */
 const audio = $('audio'), btnMusik = $('btnMusik');
-audio.src = DATA.lagu;
+audio.src = DATA.lagu;original sound - fin.ajaaaa_musicaldown.com_1796366552.mp3
 function setMain(m){ btnMusik.classList.toggle('main', m); }
 btnMusik.onclick = () => {
   if (audio.paused) audio.play().then(()=>setMain(true)).catch(()=>{});
