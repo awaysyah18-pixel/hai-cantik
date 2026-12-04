@@ -1,71 +1,319 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Untuk Kamu</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --malam:#1a1433; --malam2:#2a1f4f; --mawar:#ff8fa8; --emas:#f6c971; --kertas:#fff7ef; --teks:#f3ecff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:radial-gradient(ellipse at 20% 0%,var(--malam2),var(--malam) 60%) fixed;
-    color:var(--teks);font-family:'Lora',Georgia,serif;line-height:1.7;overflow-x:hidden;
-  }
-  canvas#hati{position:fixed;inset:0;pointer-events:none;z-index:0}
-  main{position:relative;z-index:1}
-  section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 1.25rem}
+:root {
+  --malam:#1a1433;
+  --malam2:#2a1f4f;
+  --mawar:#ff8fa8;
+  --emas:#f6c971;
+  --kertas:#fff7ef;
+  --teks:#f3ecff;
+}
 
-  /* Layar pembuka */
-  #pembuka{position:fixed;inset:0;z-index:50;background:var(--malam);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;transition:opacity 1s,visibility 1s}
-  #pembuka.hilang{opacity:0;visibility:hidden}
-  #pembuka h1{font-family:'Caveat',cursive;font-size:clamp(2.6rem,9vw,4.5rem);color:var(--mawar);font-weight:700}
-  #pembuka p{margin:.5rem 0 2rem;opacity:.8}
-  .tombol{font:inherit;font-size:1.05rem;background:var(--mawar);color:#3a0f22;border:0;border-radius:999px;padding:.85rem 2.2rem;cursor:pointer;font-weight:600;transition:transform .2s}
-  .tombol:hover{transform:scale(1.06)}
-  .tombol:focus-visible,.musik:focus-visible,.polaroid:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-  /* Judul */
-  .judul{font-family:'Caveat',cursive;font-size:clamp(2.4rem,8vw,4.2rem);color:var(--emas);text-align:center;margin-bottom:.5rem}
-  #salam .nama{font-family:'Caveat',cursive;font-size:clamp(3.6rem,15vw,8rem);color:var(--mawar);line-height:1;text-align:center}
-  #salam .ketik{min-height:5.5em;max-width:34rem;text-align:center;font-size:1.15rem;margin-top:1.5rem;white-space:pre-line}
-  .hitung{margin-top:2rem;text-align:center;color:var(--emas);font-size:1.1rem}
-  .hitung b{font-family:'Caveat',cursive;font-size:2.6rem;color:var(--mawar)}
+html { scroll-behavior:smooth; }
 
-  /* Galeri */
-  .galeri{display:flex;flex-wrap:wrap;gap:2rem 1.5rem;justify-content:center;max-width:62rem;margin-top:2rem}
-  .polaroid{background:var(--kertas);color:#3b2a2a;padding:.7rem .7rem 1rem;width:min(16rem,80vw);box-shadow:0 10px 30px #0008;cursor:pointer;transition:transform .3s;border:0;text-align:center}
-  .polaroid:nth-child(odd){transform:rotate(-3deg)}
-  .polaroid:nth-child(even){transform:rotate(2.5deg)}
-  .polaroid:hover{transform:rotate(0) scale(1.05)}
-  .polaroid .foto{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#ffb3c6,#c9a7ff);display:grid;place-items:center;font-size:3rem;overflow:hidden}
-  .polaroid img{width:100%;height:100%;object-fit:cover;display:block}
-  .polaroid span{display:block;margin-top:.6rem;font-family:'Caveat',cursive;font-size:1.5rem}
+body {
+  background:radial-gradient(ellipse at 20% 0%,var(--malam2),var(--malam) 60%) fixed;
+  color:var(--teks);
+  font-family:'Lora',Georgia,serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
 
-  /* Kata-kata */
-  .surat{max-width:36rem;display:grid;gap:1.25rem;margin-top:2rem}
-  .kartu{background:#ffffff12;border-left:4px solid var(--mawar);padding:1.2rem 1.4rem;border-radius:0 14px 14px 0;font-size:1.1rem;opacity:0;transform:translateY(18px);transition:all .8s}
-  .kartu.muncul{opacity:1;transform:none}
-  .penutup{margin-top:2.5rem;font-family:'Caveat',cursive;font-size:2.4rem;color:var(--mawar);text-align:center}
+canvas#hati {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
 
-  /* Lightbox */
-  #lightbox{position:fixed;inset:0;background:#000c;z-index:40;display:none;align-items:center;justify-content:center;padding:1rem;cursor:pointer}
-  #lightbox.buka{display:flex}
-  #lightbox .isi{background:var(--kertas);padding:.8rem .8rem 1.2rem;max-width:min(30rem,92vw);color:#3b2a2a;text-align:center}
-  #lightbox .isi .foto{aspect-ratio:1;width:min(28rem,86vw);background:linear-gradient(135deg,#ffb3c6,#c9a7ff);display:grid;place-items:center;font-size:5rem}
-  #lightbox img{width:100%;height:100%;object-fit:cover}
-  #lightbox span{font-family:'Caveat',cursive;font-size:1.8rem;display:block;margin-top:.5rem}
+main {
+  position:relative;
+  z-index:1;
+}
 
-  /* Tombol musik */
-  .musik{position:fixed;right:1rem;bottom:1rem;z-index:30;width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:var(--emas);color:#3a2a00;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 16px #0007}
-  .musik.main{animation:putar 5s linear infinite}
-  @keyframes putar{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.musik.main{animation:none}.kartu{transition:none}html{scroll-behavior:auto}}
+section {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:4rem 1.25rem;
+}
+
+/* PEMBUKA */
+
+#pembuka {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:var(--malam);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+  transition:opacity 1s,visibility 1s;
+}
+
+#pembuka.hilang {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+#pembuka h1 {
+  font-family:'Caveat',cursive;
+  font-size:clamp(2.6rem,9vw,4.5rem);
+  color:var(--mawar);
+}
+
+#pembuka p {
+  margin:.5rem 0 2rem;
+  opacity:.8;
+}
+
+.tombol {
+  font:inherit;
+  font-size:1.05rem;
+  background:var(--mawar);
+  color:#3a0f22;
+  border:0;
+  border-radius:999px;
+  padding:.85rem 2.2rem;
+  cursor:pointer;
+  font-weight:600;
+  transition:transform .2s;
+}
+
+.tombol:hover { transform:scale(1.06); }
+
+/* JUDUL */
+
+.judul {
+  font-family:'Caveat',cursive;
+  font-size:clamp(2.4rem,8vw,4.2rem);
+  color:var(--emas);
+  text-align:center;
+  margin-bottom:.5rem;
+}
+
+#salam .nama {
+  font-family:'Caveat',cursive;
+  font-size:clamp(3.6rem,15vw,8rem);
+  color:var(--mawar);
+  line-height:1;
+  text-align:center;
+}
+
+#salam .ketik {
+  min-height:5.5em;
+  max-width:34rem;
+  text-align:center;
+  font-size:1.15rem;
+  margin-top:1.5rem;
+  white-space:pre-line;
+}
+
+.hitung {
+  margin-top:2rem;
+  text-align:center;
+  color:var(--emas);
+  font-size:1.1rem;
+}
+
+.hitung b {
+  font-family:'Caveat',cursive;
+  font-size:2.6rem;
+  color:var(--mawar);
+}
+
+/* GALERI */
+
+.galeri {
+  display:flex;
+  flex-wrap:wrap;
+  gap:2rem 1.5rem;
+  justify-content:center;
+  max-width:62rem;
+  margin-top:2rem;
+}
+
+.polaroid {
+  background:var(--kertas);
+  color:#3b2a2a;
+  padding:.7rem .7rem 1rem;
+  width:min(16rem,80vw);
+  box-shadow:0 10px 30px #0008;
+  cursor:pointer;
+  transition:transform .3s;
+  border:0;
+  text-align:center;
+}
+
+.polaroid:nth-child(odd) { transform:rotate(-3deg); }
+.polaroid:nth-child(even) { transform:rotate(2.5deg); }
+.polaroid:hover { transform:rotate(0) scale(1.05); }
+
+.polaroid .foto {
+  width:100%;
+  aspect-ratio:1;
+  background:linear-gradient(135deg,#ffb3c6,#c9a7ff);
+  display:grid;
+  place-items:center;
+  font-size:3rem;
+  overflow:hidden;
+}
+
+.polaroid img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.polaroid span {
+  display:block;
+  margin-top:.6rem;
+  font-family:'Caveat',cursive;
+  font-size:1.5rem;
+}
+
+/* SURAT */
+
+.surat {
+  max-width:36rem;
+  width:100%;
+  display:grid;
+  gap:1.25rem;
+  margin-top:2rem;
+}
+
+.kartu {
+  background:#ffffff12;
+  border-left:4px solid var(--mawar);
+  padding:1.2rem 1.4rem;
+  border-radius:0 14px 14px 0;
+  font-size:1.1rem;
+  opacity:0;
+  transform:translateY(18px);
+  transition:all .8s;
+}
+
+.kartu.muncul {
+  opacity:1;
+  transform:none;
+}
+
+.penutup {
+  margin-top:2.5rem;
+  font-family:'Caveat',cursive;
+  font-size:2.4rem;
+  color:var(--mawar);
+  text-align:center;
+}
+
+/* LIGHTBOX */
+
+#lightbox {
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:40;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+  cursor:pointer;
+}
+
+#lightbox.buka { display:flex; }
+
+#lightbox .isi {
+  background:var(--kertas);
+  padding:.8rem .8rem 1.2rem;
+  max-width:min(30rem,92vw);
+  color:#3b2a2a;
+  text-align:center;
+}
+
+#lightbox .foto {
+  aspect-ratio:1;
+  width:min(28rem,86vw);
+  background:linear-gradient(135deg,#ffb3c6,#c9a7ff);
+  display:grid;
+  place-items:center;
+  font-size:5rem;
+  overflow:hidden;
+}
+
+#lightbox img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#lightbox span {
+  font-family:'Caveat',cursive;
+  font-size:1.8rem;
+  display:block;
+  margin-top:.5rem;
+}
+
+/* MUSIK */
+
+.musik {
+  position:fixed;
+  right:1rem;
+  bottom:1rem;
+  z-index:30;
+  width:3.4rem;
+  height:3.4rem;
+  border-radius:50%;
+  border:0;
+  background:var(--emas);
+  color:#3a2a00;
+  font-size:1.4rem;
+  cursor:pointer;
+  box-shadow:0 4px 16px #0007;
+}
+
+.musik.main {
+  animation:putar 5s linear infinite;
+}
+
+@keyframes putar {
+  to { transform:rotate(360deg); }
+}
+
+@media(max-width:600px) {
+  section { padding:3rem 1rem; }
+  .galeri { gap:1.5rem 1rem; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .musik.main { animation:none; }
+  .kartu { transition:none; }
+  html { scroll-behavior:auto; }
+}
 </style>
 </head>
+
 <body>
 
 <canvas id="hati" aria-hidden="true"></canvas>
@@ -77,47 +325,59 @@
 </div>
 
 <main>
-  <section id="salam">
-    <p class="judul" style="font-size:1.8rem">Untuk</p>
-    <h2 class="nama" id="nama"></h2>
-    <p class="ketik" id="ketik" aria-live="polite"></p>
-    <p class="hitung" id="hitung"></p>
-  </section>
 
-  <section id="kenangan">
-    <h2 class="judul">Foto-fotomu 😘</h2>
-    <p>Sentuh fotonya untuk melihat lebih besar. sebesar cintakuu padamuu</p>
-    <div class="galeri" id="galeri"></div>
-  </section>
+<section id="salam">
+  <p class="judul" style="font-size:1.8rem">Untuk</p>
+  <h2 class="nama" id="nama"></h2>
+  <p class="ketik" id="ketik" aria-live="polite"></p>
+  <p class="hitung" id="hitung"></p>
+</section>
 
-  <section id="kata">
-    <h2 class="judul">Yang ingin kukatakan</h2>
-    <div class="surat" id="surat"></div>
-    <p class="penutup" id="penutup"></p>
-  </section>
+<section id="kenangan">
+  <h2 class="judul">Foto-fotomu 😘</h2>
+  <p>Sentuh fotonya untuk melihat lebih besar. Sebesar cintakuu padamuu.</p>
+  <div class="galeri" id="galeri"></div>
+</section>
+
+<section id="kata">
+  <h2 class="judul">Yang ingin kukatakan</h2>
+  <div class="surat" id="surat"></div>
+  <p class="penutup" id="penutup"></p>
+</section>
+
 </main>
 
-<div id="lightbox" role="dialog" aria-label="Foto besar"><div class="isi" id="lbIsi"></div></div>
+<div id="lightbox" role="dialog" aria-label="Foto besar">
+  <div class="isi" id="lbIsi"></div>
+</div>
+
 <button class="musik" id="btnMusik" aria-label="Putar atau jeda musik">♪</button>
-<audio id="audio" loop preload="auto"></audio>
+
+<audio id="audio" loop preload="none"></audio>
 
 <script>
-/* =========================================================
-   UBAH BAGIAN INI SAJA
-   ========================================================= */
+
+/* ======================================
+   PENGATURAN UTAMA
+====================================== */
+
 const DATA = {
-  namaPacar: "Reska Maulina",          // nama / panggilan pacarmu
-  namaKamu: "away si paling tampan",                     // namamu
-  tanggalJadian: "2026-10-06",         // format TAHUN-BULAN-TANGGAL
+
+  namaPacar: "Reska Maulina",
+
+  namaKamu: "away si paling tampan",
+
+  tanggalJadian: "2026-10-06",
+
   judulPembuka: "Ada sesuatu untukmu",
-  lagu: "original sound - fin.ajaaaa_musicaldown.com_1796366552.mp3",                    // taruh file lagu di folder yang sama
+
+  lagu: "original sound - fin.ajaaaa_musicaldown.com_1796366552.mp3",
 
   pesanPembuka:
-`Hai, ${"{nama}"}.
+`Hai, {nama}.
 Aku bikin ini sendiri, baris demi baris,
 supaya kamu tahu betapa berartinya kamu buatku.`,
 
-  // Foto: taruh file di folder yang sama, lalu tulis namanya di sini
   foto: [
     { file: "WhatsApp Image 2026-12-04 at 11.20.10.jpeg", cerita: "Foto favoritku" },
     { file: "WhatsApp Image 2026-12-04 at 13.30.38.jpeg", cerita: "Imut banget" },
@@ -135,100 +395,302 @@ supaya kamu tahu betapa berartinya kamu buatku.`,
   ],
 
   penutup: "Aku sayang kamu. Hari ini, besok, dan seterusnya."
+
 };
-/* ========================================================= */
+
+/* ======================================
+   ELEMEN
+====================================== */
 
 const $ = id => document.getElementById(id);
-const nama = DATA.namaPacar;
 
 $('pembukaJudul').textContent = DATA.judulPembuka;
-$('nama').textContent = nama;
+$('nama').textContent = DATA.namaPacar;
 $('penutup').textContent = DATA.penutup + " — " + DATA.namaKamu;
 
-/* Musik */
-const audio = $('audio'), btnMusik = $('btnMusik');
-audio.src = DATA.lagu;original sound - fin.ajaaaa_musicaldown.com_1796366552.mp3
-function setMain(m){ btnMusik.classList.toggle('main', m); }
-btnMusik.onclick = () => {
-  if (audio.paused) audio.play().then(()=>setMain(true)).catch(()=>{});
-  else { audio.pause(); setMain(false); }
-};
+/* ======================================
+   MUSIK
+====================================== */
 
-/* Ketikan pesan pembuka */
-function ketik(teks){
-  const el = $('ketik'); let i = 0;
+const audio = $('audio');
+const btnMusik = $('btnMusik');
+
+audio.src = DATA.lagu;
+
+function setMain(aktif) {
+  btnMusik.classList.toggle('main', aktif);
+  btnMusik.textContent = aktif ? '♫' : '♪';
+}
+
+async function putarMusik() {
+  try {
+    await audio.play();
+    setMain(true);
+  } catch (error) {
+    setMain(false);
+    console.warn("Musik gagal diputar:", error);
+  }
+}
+
+btnMusik.addEventListener('click', () => {
+  if (audio.paused) {
+    putarMusik();
+  } else {
+    audio.pause();
+    setMain(false);
+  }
+});
+
+audio.addEventListener('ended', () => setMain(false));
+audio.addEventListener('pause', () => setMain(false));
+audio.addEventListener('play', () => setMain(true));
+
+/* ======================================
+   EFEK KETIK
+====================================== */
+
+function ketik(teks) {
+  const el = $('ketik');
+  let i = 0;
+
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if (reduce){ el.textContent = teks; return; }
-  (function t(){ el.textContent = teks.slice(0, ++i); if (i < teks.length) setTimeout(t, 55); })();
+
+  if (reduce) {
+    el.textContent = teks;
+    return;
+  }
+
+  function tampilkan() {
+    el.textContent = teks.slice(0, i);
+    i++;
+
+    if (i <= teks.length) {
+      setTimeout(tampilkan, 45);
+    }
+  }
+
+  tampilkan();
 }
 
-/* Hitung hari bersama */
-function hitungHari(){
-  const hari = Math.floor((Date.now() - new Date(DATA.tanggalJadian)) / 864e5);
+/* ======================================
+   HITUNG HARI BERSAMA
+====================================== */
+
+function hitungHari() {
+  const awal = new Date(DATA.tanggalJadian + "T00:00:00");
+  const sekarang = new Date();
+
+  awal.setHours(0,0,0,0);
+  sekarang.setHours(0,0,0,0);
+
+  const hari = Math.floor(
+    (sekarang - awal) / 86400000
+  );
+
   if (isNaN(hari) || hari < 0) return;
-  $('hitung').innerHTML = `Sudah <b>${hari.toLocaleString('id-ID')}</b> hari kita bersama`;
+
+  $('hitung').innerHTML =
+    `Sudah <b>${hari.toLocaleString('id-ID')}</b> hari kita bersama`;
 }
 
-/* Galeri */
+/* ======================================
+   GALERI FOTO
+====================================== */
+
 const galeri = $('galeri');
+
 DATA.foto.forEach(f => {
+
   const b = document.createElement('button');
+
   b.className = 'polaroid';
-  b.innerHTML = `<div class="foto">❤</div><span></span>`;
-  b.querySelector('span').textContent = f.cerita;
+  b.type = 'button';
+
+  const areaFoto = document.createElement('div');
+  areaFoto.className = 'foto';
+  areaFoto.textContent = '❤';
+
+  const caption = document.createElement('span');
+  caption.textContent = f.cerita;
+
+  b.append(areaFoto, caption);
+
   const img = new Image();
   img.alt = f.cerita;
-  img.onload = () => { b.querySelector('.foto').replaceChildren(img); };
-  img.src = f.file;
-  b.onclick = () => {
-    const lb = $('lbIsi');
-    lb.innerHTML = `<div class="foto">❤</div><span></span>`;
-    lb.querySelector('span').textContent = f.cerita;
-    if (img.complete && img.naturalWidth){
-      const big = new Image(); big.src = f.file; big.alt = f.cerita;
-      lb.querySelector('.foto').replaceChildren(big);
-    }
-    $('lightbox').classList.add('buka');
+  img.loading = 'lazy';
+
+  img.onload = () => {
+    areaFoto.replaceChildren(img);
   };
-  galeri.appendChild(b);
-});
-$('lightbox').onclick = () => $('lightbox').classList.remove('buka');
-addEventListener('keydown', e => { if (e.key === 'Escape') $('lightbox').classList.remove('buka'); });
 
-/* Kata-kata muncul saat di-scroll */
-DATA.kataKata.forEach(k => {
-  const d = document.createElement('div');
-  d.className = 'kartu'; d.textContent = k;
-  $('surat').appendChild(d);
-});
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('muncul'); }), {threshold:.4});
-document.querySelectorAll('.kartu').forEach(k => io.observe(k));
+  img.onerror = () => {
+    areaFoto.textContent = '❤';
+  };
 
-/* Hati melayang */
-const cv = $('hati'), cx = cv.getContext('2d'); let hati = [];
-function ukur(){ cv.width = innerWidth; cv.height = innerHeight; }
-addEventListener('resize', ukur); ukur();
-function bikinHati(){
-  hati.push({x:Math.random()*cv.width, y:cv.height+20, s:8+Math.random()*16, v:.4+Math.random()*.9, a:.15+Math.random()*.35});
-}
-function gambar(){
-  cx.clearRect(0,0,cv.width,cv.height);
-  if (Math.random() < .06) bikinHati();
-  hati = hati.filter(h => h.y > -30);
-  hati.forEach(h => {
-    h.y -= h.v; cx.globalAlpha = h.a; cx.fillStyle = '#ff8fa8'; cx.font = h.s + 'px serif'; cx.fillText('❤', h.x, h.y);
+  img.src = f.file;
+
+  b.addEventListener('click', () => {
+
+    const lb = $('lbIsi');
+    lb.replaceChildren();
+
+    const fotoBesar = document.createElement('div');
+    fotoBesar.className = 'foto';
+    fotoBesar.textContent = '❤';
+
+    const gambarBesar = new Image();
+    gambarBesar.alt = f.cerita;
+
+    gambarBesar.onload = () => {
+      fotoBesar.replaceChildren(gambarBesar);
+    };
+
+    gambarBesar.src = f.file;
+
+    const teks = document.createElement('span');
+    teks.textContent = f.cerita;
+
+    lb.append(fotoBesar, teks);
+
+    $('lightbox').classList.add('buka');
+
   });
-  requestAnimationFrame(gambar);
-}
-if (!matchMedia('(prefers-reduced-motion:reduce)').matches) gambar();
 
-/* Tombol buka */
-$('btnBuka').onclick = () => {
+  galeri.appendChild(b);
+
+});
+
+/* TUTUP LIGHTBOX */
+
+$('lightbox').addEventListener('click', e => {
+  if (e.target === $('lightbox')) {
+    $('lightbox').classList.remove('buka');
+  }
+});
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    $('lightbox').classList.remove('buka');
+  }
+});
+
+/* ======================================
+   KATA-KATA
+====================================== */
+
+DATA.kataKata.forEach(k => {
+
+  const d = document.createElement('div');
+
+  d.className = 'kartu';
+  d.textContent = k;
+
+  $('surat').appendChild(d);
+
+});
+
+const io = new IntersectionObserver(es => {
+
+  es.forEach(e => {
+
+    if (e.isIntersecting) {
+      e.target.classList.add('muncul');
+      io.unobserve(e.target);
+    }
+
+  });
+
+}, { threshold:.2 });
+
+document.querySelectorAll('.kartu').forEach(k => {
+  io.observe(k);
+});
+
+/* ======================================
+   ANIMASI HATI
+====================================== */
+
+const cv = $('hati');
+const cx = cv.getContext('2d');
+
+let hati = [];
+
+function ukur() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  cv.width = innerWidth * dpr;
+  cv.height = innerHeight * dpr;
+
+  cv.style.width = innerWidth + 'px';
+  cv.style.height = innerHeight + 'px';
+
+  cx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+addEventListener('resize', ukur);
+ukur();
+
+function bikinHati() {
+
+  hati.push({
+    x:Math.random()*innerWidth,
+    y:innerHeight+20,
+    s:8+Math.random()*16,
+    v:.4+Math.random()*.9,
+    a:.15+Math.random()*.35
+  });
+
+}
+
+function gambar() {
+
+  cx.clearRect(0,0,innerWidth,innerHeight);
+
+  if (Math.random() < .06) bikinHati();
+
+  hati = hati.filter(h => h.y > -30);
+
+  hati.forEach(h => {
+
+    h.y -= h.v;
+
+    cx.globalAlpha = h.a;
+    cx.fillStyle = '#ff8fa8';
+    cx.font = h.s + 'px serif';
+
+    cx.fillText('❤',h.x,h.y);
+
+  });
+
+  cx.globalAlpha = 1;
+
+  requestAnimationFrame(gambar);
+
+}
+
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  gambar();
+}
+
+/* ======================================
+   TOMBOL PEMBUKA
+====================================== */
+
+$('btnBuka').addEventListener('click', () => {
+
   $('pembuka').classList.add('hilang');
-  audio.play().then(()=>setMain(true)).catch(()=>{});
-  ketik(DATA.pesanPembuka.replace('{nama}', nama));
+
+  putarMusik();
+
+  ketik(
+    DATA.pesanPembuka.replace('{nama}',DATA.namaPacar)
+  );
+
   hitungHari();
-};
+
+});
+
 </script>
+
 </body>
 </html>
